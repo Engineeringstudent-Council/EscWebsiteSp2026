@@ -1,0 +1,479 @@
+{
+  "$schema": "../schemas/clubs.schema.json",
+  "year": "2026-2027",
+  "updated": "2026-11-30",
+  "source": "https://engineering.berkeley.edu/students/student-life/teams-and-organizations/",
+  "cycle": {
+    "year": "2026-2027",
+    "guide": "https://docs.google.com/document/d/1ln6o_AvetXfLs_hYpkNG4j80NXmyt6vooTh3qwRmeBo/edit?usp=sharing",
+    "application": "https://forms.gle/qvvGPaYEbFAKekyM8",
+    "timeline": [
+      {
+        "when": "2026-04-03",
+        "label": "Application opens",
+        "kind": "opens"
+      },
+      {
+        "when": "2026-05-10",
+        "label": "Application due",
+        "kind": "due"
+      },
+      {
+        "when": "2026-06-29",
+        "label": "Decisions and funding allocations announced"
+      },
+      {
+        "when": "2026-07",
+        "label": "Table at PREP and T-PREP"
+      },
+      {
+        "when": "2026-08",
+        "label": "Table at Golden Bear Orientation"
+      },
+      {
+        "when": "2026-09",
+        "label": "Blue & Gold orientation meeting"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "id": "academic",
+      "name": "Academic and professional",
+      "description": "Professional societies and academic communities across engineering fields."
+    },
+    {
+      "id": "competition",
+      "name": "Competition teams",
+      "description": "Teams that design, build, and compete against other universities."
+    },
+    {
+      "id": "design",
+      "name": "Design, make, hack",
+      "description": "Hands-on clubs building bikes, race cars, robots, satellites, and drones."
+    },
+    {
+      "id": "honor",
+      "name": "Honor societies",
+      "description": "Invitation-based societies that recognize academic achievement and service."
+    },
+    {
+      "id": "project",
+      "name": "Project-based teams",
+      "description": "Teams working on long-running technical projects."
+    },
+    {
+      "id": "outreach",
+      "name": "School, community, and global outreach",
+      "description": "Mentoring, K–12 outreach, global service, and identity-based communities."
+    }
+  ],
+  "clubs": [
+    {
+      "id": "age",
+      "name": "Academy of Geotechnical Engineering at Berkeley",
+      "short": "AGE",
+      "category": "academic",
+      "url": "https://callink.berkeley.edu/actioncenter/organization/academyofgeotechnicalengineering",
+      "keywords": "geotechnical soil civil"
+    },
+    {
+      "id": "aiaa",
+      "name": "American Institute of Aeronautics and Astronautics at Berkeley",
+      "short": "AIAA",
+      "category": "academic",
+      "url": "https://berkeleydbf.wordpress.com/",
+      "keywords": "aerospace aircraft design build fly dbf"
+    },
+    {
+      "id": "ans",
+      "name": "American Nuclear Society",
+      "short": "ANS",
+      "category": "academic",
+      "url": "https://ans.nuc.berkeley.edu/",
+      "keywords": "nuclear energy"
+    },
+    {
+      "id": "asce",
+      "name": "American Society of Civil Engineers",
+      "short": "ASCE",
+      "category": "academic",
+      "url": "https://asce.berkeley.edu/",
+      "keywords": "civil structures"
+    },
+    {
+      "id": "met-student-board",
+      "name": "Berkeley M.E.T. Student Board",
+      "mark": "MET",
+      "category": "academic",
+      "url": "https://met.berkeley.edu/current-students/student-board/",
+      "keywords": "management entrepreneurship technology haas"
+    },
+    {
+      "id": "bmes",
+      "name": "Biomedical Engineering Society",
+      "short": "BMES",
+      "category": "academic",
+      "url": "https://bmes.berkeley.edu/",
+      "keywords": "bioengineering medical"
+    },
+    {
+      "id": "ieee",
+      "name": "IEEE Student Branch",
+      "short": "IEEE",
+      "category": "academic",
+      "url": "https://ieee.berkeley.edu/",
+      "keywords": "electrical computer eecs"
+    },
+    {
+      "id": "iise",
+      "name": "Institute of Industrial and Systems Engineers",
+      "short": "IISE",
+      "category": "academic",
+      "url": "https://iise.berkeley.edu/",
+      "keywords": "industrial operations research ieor"
+    },
+    {
+      "id": "cal-ite",
+      "name": "Institute of Transportation Engineers at Berkeley",
+      "short": "Cal ITE",
+      "category": "academic",
+      "keywords": "transportation traffic civil"
+    },
+    {
+      "id": "esc",
+      "name": "Engineering Student Council",
+      "short": "ESC",
+      "category": "academic",
+      "url": "https://esc.studentorg.berkeley.edu/",
+      "keywords": "student government"
+    },
+    {
+      "id": "igem",
+      "name": "iGEM at Berkeley",
+      "short": "iGEM",
+      "category": "academic",
+      "url": "https://igem.studentorg.berkeley.edu/",
+      "keywords": "synthetic biology genetics"
+    },
+    {
+      "id": "newspace",
+      "name": "NewSpace@Berkeley",
+      "short": "NSB",
+      "category": "academic",
+      "url": "https://www.newspaceatberkeley.org/",
+      "keywords": "space industry aerospace"
+    },
+    {
+      "id": "ses",
+      "name": "Society of Engineering Sciences",
+      "short": "SES",
+      "category": "academic",
+      "url": "https://ses.studentorg.berkeley.edu/",
+      "keywords": "engineering science physics"
+    },
+    {
+      "id": "sese",
+      "name": "Society of Engineers, Scientists, and Entrepreneurs",
+      "short": "SESE",
+      "category": "academic",
+      "url": "https://sese.tech/",
+      "keywords": "startups entrepreneurship"
+    },
+    {
+      "id": "asae",
+      "name": "Aerospace SAE",
+      "short": "ASAE",
+      "category": "competition",
+      "url": "https://asae.studentorg.berkeley.edu/",
+      "keywords": "aircraft aerospace"
+    },
+    {
+      "id": "arema",
+      "name": "American Railway Engineering and Maintenance-of-Way Association at Berkeley",
+      "short": "AREMA",
+      "category": "competition",
+      "keywords": "railway rail transportation"
+    },
+    {
+      "id": "sustainable-solutions",
+      "name": "ASCE Sustainable Solutions",
+      "mark": "CSS",
+      "category": "competition",
+      "url": "https://sites.google.com/berkeley.edu/cal-sustainable-solutions/home",
+      "keywords": "sustainability civil asce"
+    },
+    {
+      "id": "cal-enviro",
+      "name": "Environmental Team",
+      "short": "Cal Enviro",
+      "mark": "ENV",
+      "category": "competition",
+      "url": "https://asce.berkeley.edu/environmental",
+      "keywords": "environmental water asce"
+    },
+    {
+      "id": "cal-seismic",
+      "name": "Cal Seismic Design Team",
+      "short": "Seismic",
+      "mark": "CSDT",
+      "category": "competition",
+      "url": "https://seismicatberkeley.wordpress.com/",
+      "keywords": "earthquake structures building"
+    },
+    {
+      "id": "calsol",
+      "name": "CalSol",
+      "mark": "SOL",
+      "category": "competition",
+      "url": "https://calsol.berkeley.edu/",
+      "keywords": "solar car vehicle"
+    },
+    {
+      "id": "cheme-car",
+      "name": "ChemE Car",
+      "mark": "CEC",
+      "category": "competition",
+      "keywords": "chemical engineering car"
+    },
+    {
+      "id": "combat-robotics",
+      "name": "Combat Robotics at Berkeley",
+      "short": "CRB",
+      "category": "competition",
+      "url": "https://combatrobotics.studentorg.berkeley.edu/",
+      "keywords": "robots battlebots"
+    },
+    {
+      "id": "concrete-canoe",
+      "name": "Concrete Canoe",
+      "short": "Canoe",
+      "category": "competition",
+      "url": "https://concretecanoe.studentorg.berkeley.edu/",
+      "keywords": "concrete materials asce"
+    },
+    {
+      "id": "calcon",
+      "name": "Construction Competition Team",
+      "short": "CalCon",
+      "category": "competition",
+      "keywords": "construction management"
+    },
+    {
+      "id": "geowall",
+      "name": "GeoWall at Berkeley",
+      "category": "competition",
+      "url": "https://geowall.studentorg.berkeley.edu/",
+      "keywords": "geotechnical retaining wall asce"
+    },
+    {
+      "id": "seb",
+      "name": "Space Enterprise at Berkeley",
+      "short": "SEB",
+      "category": "competition",
+      "url": "https://www.berkeleyse.org/",
+      "keywords": "rockets liquid propulsion space"
+    },
+    {
+      "id": "star",
+      "name": "Space Technologies and Rocketry",
+      "short": "STAR",
+      "category": "competition",
+      "url": "https://stars.studentorg.berkeley.edu/",
+      "keywords": "rockets rocketry launch space"
+    },
+    {
+      "id": "steel-bridge",
+      "name": "Steel Bridge Competition Team",
+      "short": "Steel Bridge",
+      "mark": "SB",
+      "category": "competition",
+      "url": "https://steelbridge.studentorg.berkeley.edu/",
+      "keywords": "bridge steel structures"
+    },
+    {
+      "id": "cal-transpo",
+      "name": "Transportation Team at Berkeley",
+      "short": "Cal Transpo",
+      "mark": "CT",
+      "category": "competition",
+      "url": "https://transpo.studentorg.berkeley.edu/",
+      "keywords": "transportation traffic"
+    },
+    {
+      "id": "timber-strong",
+      "name": "Timber Strong",
+      "category": "competition",
+      "url": "https://asce.berkeley.edu/timber-strong",
+      "keywords": "timber wood structures asce"
+    },
+    {
+      "id": "bike-builders",
+      "name": "Bike Builders of Berkeley",
+      "short": "BBB",
+      "category": "design",
+      "url": "https://bikebuilders.studentorg.berkeley.edu/",
+      "keywords": "bicycles bikes fabrication"
+    },
+    {
+      "id": "enabletech",
+      "name": "EnableTech",
+      "category": "design",
+      "url": "https://enabletech.studentorg.berkeley.edu/",
+      "keywords": "assistive technology accessibility"
+    },
+    {
+      "id": "feb",
+      "name": "Formula Electric at Berkeley",
+      "short": "FEB",
+      "category": "design",
+      "url": "https://ev.studentorg.berkeley.edu/",
+      "keywords": "formula electric race car ev"
+    },
+    {
+      "id": "stac",
+      "name": "Space Technologies at California",
+      "short": "STAC",
+      "category": "design",
+      "url": "https://stac.studentorg.berkeley.edu/",
+      "keywords": "satellites cubesat space"
+    },
+    {
+      "id": "underwater-robotics",
+      "name": "Underwater Robotics at Berkeley",
+      "short": "UR",
+      "category": "design",
+      "url": "https://urobotics.studentorg.berkeley.edu/",
+      "keywords": "auv submarine robots"
+    },
+    {
+      "id": "uav",
+      "name": "Unmanned Aerial Vehicles at Berkeley",
+      "short": "UAV",
+      "category": "design",
+      "url": "https://uav.studentorg.berkeley.edu/",
+      "keywords": "drones aircraft"
+    },
+    {
+      "id": "chi-epsilon",
+      "name": "Chi Epsilon",
+      "short": "XE",
+      "category": "honor",
+      "url": "https://xe.studentorg.berkeley.edu/",
+      "keywords": "civil engineering honor society"
+    },
+    {
+      "id": "bioehs",
+      "name": "Bioengineering Honor Society",
+      "short": "BioEHS",
+      "mark": "BEHS",
+      "category": "honor",
+      "url": "https://bioehs.studentorg.berkeley.edu/",
+      "keywords": "bioengineering honor society"
+    },
+    {
+      "id": "hkn",
+      "name": "Eta Kappa Nu",
+      "short": "HKN",
+      "category": "honor",
+      "url": "https://hkn.eecs.berkeley.edu/",
+      "keywords": "eecs honor society"
+    },
+    {
+      "id": "tbp",
+      "name": "Tau Beta Pi",
+      "short": "TBP",
+      "category": "honor",
+      "url": "https://tbp.studentorg.berkeley.edu/",
+      "keywords": "engineering honor society"
+    },
+    {
+      "id": "anre-ai",
+      "name": "Anre AI Berkeley",
+      "mark": "ANRE",
+      "category": "project",
+      "url": "https://anreai.com/community",
+      "keywords": "artificial intelligence machine learning"
+    },
+    {
+      "id": "xrb",
+      "name": "Extended Reality @ Berkeley",
+      "short": "XR@B",
+      "category": "project",
+      "url": "https://xr.studentorg.berkeley.edu/",
+      "keywords": "virtual reality augmented reality vr ar"
+    },
+    {
+      "id": "bessa",
+      "name": "Black Engineering and Science Student Association",
+      "short": "BESSA",
+      "category": "outreach",
+      "url": "https://www.ucberkeleybessa.com/",
+      "keywords": "black community"
+    },
+    {
+      "id": "beam",
+      "name": "Berkeley Engineers and Mentors",
+      "short": "BEAM",
+      "category": "outreach",
+      "url": "https://beam.berkeley.edu/",
+      "keywords": "mentoring k-12 teaching"
+    },
+    {
+      "id": "ewb",
+      "name": "Engineers Without Borders at Berkeley",
+      "short": "EWB",
+      "category": "outreach",
+      "url": "https://ewb.studentorg.berkeley.edu/",
+      "keywords": "global service international"
+    },
+    {
+      "id": "hes",
+      "name": "Hispanic Engineers and Scientists",
+      "short": "HES",
+      "category": "outreach",
+      "url": "https://hes.studentorg.berkeley.edu/",
+      "keywords": "latinx hispanic shpe community"
+    },
+    {
+      "id": "mtc",
+      "name": "Muslim Tech Collaborative",
+      "short": "MTC",
+      "category": "outreach",
+      "url": "https://mtc.so/",
+      "keywords": "muslim community"
+    },
+    {
+      "id": "ostem",
+      "name": "Out in Science, Technology, Engineering, and Mathematics",
+      "short": "oSTEM",
+      "category": "outreach",
+      "url": "https://linktr.ee/ostem.ucb",
+      "keywords": "lgbtq queer community"
+    },
+    {
+      "id": "pasae",
+      "name": "Pilipinx Association of Scientists, Architects, and Engineers",
+      "short": "PASAE",
+      "category": "outreach",
+      "url": "https://pasae.studentorg.berkeley.edu/",
+      "keywords": "filipino pilipinx community"
+    },
+    {
+      "id": "pie",
+      "name": "Pioneers in Engineering",
+      "short": "PiE",
+      "category": "outreach",
+      "url": "https://pioneers.berkeley.edu/",
+      "keywords": "robotics high school mentoring"
+    },
+    {
+      "id": "swe",
+      "name": "Society of Women Engineers",
+      "short": "SWE",
+      "category": "outreach",
+      "url": "https://swe.studentorg.berkeley.edu/",
+      "keywords": "women community"
+    }
+  ]
+}

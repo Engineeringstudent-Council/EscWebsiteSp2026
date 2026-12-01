@@ -32,7 +32,7 @@ escInsertHere('\
 		<div class="esc-footer__col">\
 			<h2 class="esc-footer__heading">Frequently visited pages</h2>\
 			<ul class="esc-footer__links">\
-				<li><a href="clubs.html">Certified Organizations</a></li>\
+				<li><a href="blueandgold.html#clubs">Certified Organizations</a></li>\
 				<li><a href="applyfunding.html">Apply for Funding</a></li>\
 				<li><a href="fin-decisions.html">Finance Decisions</a></li>\
 				<li><a href="treasurertrain.html">Treasurer Trainings</a></li>\

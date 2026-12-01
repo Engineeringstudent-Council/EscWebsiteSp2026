@@ -49,7 +49,7 @@ test('arrow keys move the active option and wrap around', async ({ page }) => {
 });
 
 test('the shortcut toggles, Escape closes, and focus returns to the trigger', async ({ page }) => {
-  await page.goto('clubs.html');
+  await page.goto('housing.html');
   const trigger = page.locator('#nav .esc-search-trigger');
   await trigger.focus();
   await page.keyboard.press('Enter');

@@ -68,7 +68,7 @@ test('discoverPages crawls from seeds, skips orphans, and reports missing pages'
 
 test('the real site has a homepage and every nav page is discoverable', async () => {
   const { pages } = await discoverPages();
-  for (const page of ['index.html', 'execs.html', 'faqs.html', 'hear.html', 'clubs.html']) {
+  for (const page of ['index.html', 'execs.html', 'faqs.html', 'hear.html', 'blueandgold.html']) {
     assert.ok(pages.includes(page), `${page} should be reachable`);
   }
 });

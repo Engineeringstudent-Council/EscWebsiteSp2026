@@ -25,17 +25,10 @@
     "featured": true
   },
   "blueandgold.html": {
-    "title": "Blue & Gold Certification",
-    "description": "Blue & Gold Certification recognizes engineering student organizations that are open, inclusive, and welcoming. See what it takes and why it matters.",
-    "keywords": "blue gold b&g certification certify club requirements",
+    "title": "Blue and Gold Certification",
+    "description": "Every Blue & Gold certified engineering organization, plus what certification takes, its benefits, the yearly timeline, and how to report a concern.",
+    "keywords": "blue gold b&g blue and gold certification certify certified clubs orgs organizations directory list rso societies teams join requirements apply application deadline report hazing",
     "boost": 1.4,
-    "featured": true
-  },
-  "clubs.html": {
-    "title": "Certified Organizations",
-    "description": "Every Blue & Gold certified engineering student organization at Berkeley, in one directory.",
-    "keywords": "clubs orgs rso societies list directory join",
-    "boost": 1.3,
     "featured": true
   },
   "engin_decals.html": {
@@ -157,8 +150,8 @@
     "title": "FiComm: Funding for Blue & Gold Clubs",
     "trail": ["Organizations", "Finances"],
     "description": "How ESC's Finance Committee (FiComm) funds Blue & Gold engineering clubs: sign up to present, what ASUC funds can't buy, and how to get reimbursed on Callink.",
-    "keywords": "ficomm finance committee funding money additional allocation present presentation sign up purchase request pr reimbursement reimburse callink asuc funds ess funds spending rules treasurer budget",
-    "boost": 1.3,
+    "keywords": "ficomm reimbursement reimburse purchase request pr finance committee funding money additional allocation present presentation sign up callink asuc funds ess funds spending rules treasurer budget",
+    "boost": 1.2,
     "featured": true
   },
   "sponsors.html": {
