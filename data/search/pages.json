@@ -154,9 +154,17 @@
     "description": "Startup resources for Berkeley engineering students."
   },
   "ficomm.html": {
-    "title": "FiComm Decisions",
+    "title": "FiComm: Funding for Blue & Gold Clubs",
     "trail": ["Organizations", "Finances"],
-    "description": "Funding decisions from ESC's Finance Committee (FiComm) for engineering student organizations.",
-    "keywords": "ficomm finance committee decisions"
+    "description": "How ESC's Finance Committee (FiComm) funds Blue & Gold engineering clubs: sign up to present, what ASUC funds can't buy, and how to get reimbursed on Callink.",
+    "keywords": "ficomm finance committee funding money additional allocation present presentation sign up purchase request pr reimbursement reimburse callink asuc funds ess funds spending rules treasurer budget",
+    "boost": 1.3,
+    "featured": true
+  },
+  "sponsors.html": {
+    "title": "Our Sponsors",
+    "trail": ["FiComm"],
+    "description": "The campus partners and companies that support ESC, Blue & Gold clubs, and Engineers' Week, and how to become a sponsor.",
+    "keywords": "sponsors sponsor sponsorship partners partnership companies corporate micron asuc ess berkeley engineering donate support"
   }
 }
