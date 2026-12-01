@@ -231,3 +231,252 @@ html[data-theme='dark'] .committee-item p,
 html[data-theme='dark'] .description {
 	color: var(--theme-muted);
 }
+
+/* ------------------------------------------------------------------
+   Committee cards link to their members (assets/js/site/committees.js).
+   Each card is one big link (the heading's link stretches over it), shows
+   its members' avatars and first names, and lifts on hover. Clicking
+   scrolls to the members and spotlights them on the board below.
+   ------------------------------------------------------------------ */
+
+.committee-item {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	border-radius: 10px;
+	background: #fff;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.committee-link {
+	color: inherit;
+	text-decoration: none;
+	border: 0;
+}
+
+/* The heading link covers the whole card, so anywhere on it is a click. */
+.committee-link::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+}
+
+.committee-item:hover,
+.committee-item:has(.committee-link:focus-visible) {
+	border-color: rgba(0, 38, 118, 0.45);
+	box-shadow: 0 16px 34px -22px rgba(0, 38, 118, 0.55);
+	transform: translateY(-2px);
+}
+
+.committee-link:hover {
+	color: inherit !important;
+}
+
+.committee-link:focus-visible {
+	outline: none;
+}
+
+.committee-item:has(.committee-link:focus-visible) {
+	outline: 3px solid #fdb515;
+	outline-offset: 2px;
+}
+
+.committee-members {
+	display: flex;
+	align-items: center;
+	gap: 0.55em;
+	margin: auto 0 0 !important;
+	padding-top: 0.65em;
+	color: #44506e !important;
+	font-size: 0.8em !important;
+	line-height: 1.3 !important;
+}
+
+.committee-avatars {
+	display: inline-flex;
+	flex: 0 0 auto;
+	padding-left: 0.45em;
+}
+
+.committee-avatar {
+	display: inline-grid;
+	place-items: center;
+	width: 2.4em;
+	height: 2.4em;
+	margin-left: -0.5em;
+	border-radius: 50%;
+	border: 2px solid #fff;
+	background: #e8ecf6;
+	overflow: hidden;
+	transition: margin 0.25s ease;
+}
+
+/* Same framing as the big profile crop above, scaled down. */
+.committee-avatar {
+	position: relative;
+}
+
+.committee-avatar img {
+	position: absolute;
+	height: 210%;
+	width: auto;
+	max-width: none;
+	left: 50%;
+	top: 38%;
+	transform: translateX(-50%) translateY(-50%);
+}
+
+.committee-avatar img[src*="Josemite_SeniorTreasurer"] {
+	height: 200%;
+	left: 23%;
+	top: 62%;
+}
+
+.committee-avatar img[src*="Adriel_1"] {
+	left: 54.2%;
+	top: 56.3%;
+}
+
+.committee-avatar--initials {
+	background: #002676;
+	color: #fff;
+	/* Smaller letters, same circle: the size is in ems, so scale it back up. */
+	font-size: 0.72em;
+	width: calc(2.4em / 0.72);
+	height: calc(2.4em / 0.72);
+	margin-left: calc(-0.5em / 0.72);
+	font-weight: 700;
+	letter-spacing: 0.02em;
+}
+
+/* Fan the avatars out on hover. */
+.committee-item:hover .committee-avatar,
+.committee-item:has(.committee-link:focus-visible) .committee-avatar {
+	margin-left: 0.1em;
+}
+
+.committee-item:hover .committee-avatar--initials,
+.committee-item:has(.committee-link:focus-visible) .committee-avatar--initials {
+	margin-left: calc(0.1em / 0.72);
+}
+
+.committee-names {
+	flex: 1 1 auto;
+	font-weight: 600;
+}
+
+.committee-go {
+	flex: 0 0 auto;
+	color: #002676;
+	font-weight: 700;
+	white-space: nowrap;
+	opacity: 0;
+	transform: translateX(-4px);
+	transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.committee-go::after {
+	content: ' \2193';
+}
+
+.committee-item:hover .committee-go,
+.committee-item:has(.committee-link:focus-visible) .committee-go {
+	opacity: 1;
+	transform: none;
+}
+
+/* Touch screens have no hover, so the cue is always there. */
+@media (hover: none) {
+	.committee-go {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* Roster headings exist for screen readers and as scroll targets; the
+   committee cards above already name each group on screen. */
+.roster-heading {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	margin: 0 !important;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	scroll-margin-top: 9em;
+}
+
+/* Spotlight: the chosen committee's members ring in gold, and everyone
+   else fades back for a moment. */
+#grid .officer {
+	border-radius: 18px;
+	transition: opacity 0.4s ease, filter 0.4s ease, box-shadow 0.3s ease, color 0.2s;
+}
+
+#grid.is-spotlighting .officer:not(.is-spotlit) {
+	opacity: 0.28;
+	filter: grayscale(0.7);
+}
+
+#grid .officer.is-spotlit,
+.committee-roster:has(> .roster-heading:target) .officer {
+	box-shadow: 0 0 0 3px #fdb515, 0 22px 44px -24px rgba(0, 38, 118, 0.55);
+}
+
+#grid.is-spotlighting .officer.is-spotlit {
+	animation: esc-spotlight 1.1s ease 2;
+}
+
+@keyframes esc-spotlight {
+	50% {
+		box-shadow: 0 0 0 7px rgba(253, 181, 21, 0.45), 0 22px 44px -24px rgba(0, 38, 118, 0.55);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.committee-item,
+	.committee-avatar,
+	.committee-go,
+	#grid .officer {
+		transition: none;
+	}
+
+	.committee-item:hover,
+	.committee-item:has(.committee-link:focus-visible) {
+		transform: none;
+	}
+
+	#grid.is-spotlighting .officer.is-spotlit {
+		animation: none;
+	}
+}
+
+html[data-theme='dark'] .committee-item {
+	background: var(--theme-surface);
+}
+
+html[data-theme='dark'] .committee-item:hover,
+html[data-theme='dark'] .committee-item:has(.committee-link:focus-visible) {
+	border-color: rgba(169, 193, 255, 0.45);
+	box-shadow: 0 16px 34px -22px rgba(0, 0, 0, 0.9);
+}
+
+html[data-theme='dark'] .committee-members {
+	color: var(--theme-muted) !important;
+}
+
+html[data-theme='dark'] .committee-avatar {
+	border-color: var(--theme-surface);
+	background: var(--theme-surface-2);
+}
+
+html[data-theme='dark'] .committee-avatar--initials {
+	background: #fdb515;
+	color: #0c1124;
+}
+
+html[data-theme='dark'] .committee-go {
+	color: var(--theme-link);
+}
