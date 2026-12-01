@@ -1,4 +1,4 @@
-# Site data: execs and opportunities
+# Site data: execs, opportunities, and certified clubs
 
 Some content changes every semester: who's on exec, which internships are open. Instead of hand-editing HTML, that content lives in JSON files under `data/`, and pages read it with a few lines of JavaScript. Each file has a **contract** in `schemas/` that spells out which fields exist and what they must look like. A checker runs on every PR, so a typo gets caught in review and never reaches the live site.
 
@@ -6,6 +6,7 @@ Some content changes every semester: who's on exec, which internships are open. 
 | --------------------------- | ------------------------- | ----------------------------------- | --------------------------------- |
 | Exec board and committees   | `data/execs.json`         | `schemas/execs.schema.json`         | `data/execs.example.json`         |
 | Internships, research, etc. | `data/opportunities.json` | `schemas/opportunities.schema.json` | `data/opportunities.example.json` |
+| Blue & Gold certified clubs | `data/clubs.json`         | `schemas/clubs.schema.json`         | the file itself                   |
 
 The example files are real, valid data (the exec example comes straight from the current `execs.html`). To get started, copy one:
 
@@ -60,6 +61,22 @@ The file also has a `term` (`"2025-2026"`) and a `committees` list (`id`, `name`
 | `contact`      |          | `{ "email": "..." }`             | `email` is required, `name` is optional.                                                                                                                                                                               |
 
 For the full rules, read the schema files. Every field has a `description`.
+
+### Certified club fields
+
+The Blue & Gold directory on `blueandgold.html` is built from `data/clubs.json`. Unlike the other files, the page doesn't read it in the browser: after editing, run `npm run build:clubs`, which writes the directory into the page as plain HTML (so it works without JavaScript and shows up in search). A unit test fails if you forget.
+
+Each year, compare the file with the College of Engineering's [official list](https://engineering.berkeley.edu/students/student-life/teams-and-organizations/), update `year` and `updated`, and rebuild.
+
+| Field      | Required | Example                                      | Notes                                                                         |
+| ---------- | -------- | -------------------------------------------- | ----------------------------------------------------------------------------- |
+| `id`       | yes      | `"cal-seismic"`                              | Unique, lowercase, hyphens only. The page links to it as `#club-cal-seismic`. |
+| `name`     | yes      | `"Cal Seismic Design Team"`                  | Without the abbreviation.                                                     |
+| `short`    |          | `"Seismic"`                                  | The abbreviation people search for.                                           |
+| `mark`     |          | `"CSDT"`                                     | Up to 5 characters for the club's tile, when the automatic one reads badly.   |
+| `category` | yes      | `"competition"`                              | Must match an `id` in the `categories` list.                                  |
+| `url`      |          | `"https://seismicatberkeley.wordpress.com/"` | Must start with `https://`. Leave it out if the site is down or empty.        |
+| `keywords` |          | `"earthquake structures building"`           | Extra words the directory search should match.                                |
 
 ## Running the check
 

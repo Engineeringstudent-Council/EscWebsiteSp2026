@@ -339,8 +339,75 @@ export function checkOpportunities(data, { today = todayInBerkeley(), isExample 
   return issues;
 }
 
+/** Cross-field checks for data/clubs*.json. Assumes the schema already passed. */
+export function checkClubs(data) {
+  const issues = [];
+  const categories = data.categories ?? [];
+  const clubs = data.clubs ?? [];
+  const [start, end] = data.year.split('-').map(Number);
+  if (end !== start + 1) {
+    issues.push({
+      level: 'error',
+      path: 'year',
+      message: `"${data.year}" is not two consecutive years`,
+      hint: `Use something like "${start}-${start + 1}".`,
+    });
+  }
+  for (const d of duplicates(categories, 'id', 'categories')) {
+    issues.push({
+      level: 'error',
+      path: d.path,
+      message: `duplicate category id "${d.value}" (also used by categories[${d.first}])`,
+      hint: 'Every category needs a unique id.',
+    });
+  }
+  for (const d of duplicates(clubs, 'id', 'clubs')) {
+    issues.push({
+      level: 'error',
+      path: d.path,
+      message: `duplicate id "${d.value}" (also used by clubs[${d.first}])`,
+      hint: 'Every club needs a unique id. Add the abbreviation, e.g. "asce-sustainable-solutions".',
+    });
+  }
+  for (const d of duplicates(clubs, 'url', 'clubs')) {
+    issues.push({
+      level: 'error',
+      path: d.path,
+      message: `"${d.value}" is already the website of ${clubs[d.first].name}`,
+      hint: 'Two clubs rarely share a site. If this club has no site of its own, leave out "url".',
+    });
+  }
+  const known = new Set(categories.map((c) => c.id));
+  clubs.forEach((club, i) => {
+    if (!known.has(club.category)) {
+      issues.push({
+        level: 'error',
+        path: `clubs[${i}].category`,
+        message: `"${club.category}" is not one of the categories (${[...known].join(', ')})`,
+        hint: 'Use the id of a category listed under "categories", or add the category there.',
+      });
+    }
+  });
+  const used = new Set(clubs.map((c) => c.category));
+  categories.forEach((category, i) => {
+    if (!used.has(category.id)) {
+      issues.push({
+        level: 'warning',
+        path: `categories[${i}]`,
+        message: `no club is in "${category.name}"`,
+        hint: 'Remove the empty category, or it shows as an empty heading.',
+      });
+    }
+  });
+  return issues;
+}
+
 /** Semantic checks per dataset name. Add a function here for new datasets. */
-export const SEMANTIC_CHECKS = { execs: checkExecs, opportunities: checkOpportunities };
+export const SEMANTIC_CHECKS = {
+  execs: checkExecs,
+  opportunities: checkOpportunities,
+  clubs: checkClubs,
+};
 
 /**
  * Validate parsed data against a compiled schema validator, then run the
