@@ -34,9 +34,13 @@ To edit a page, open the `.html` file, change it, and refresh the browser. That'
 ├── assets/
 │   ├── css/main.css           Site-wide styles (HTML5 UP "Landed" base)
 │   ├── css/theme.css          Dark mode and the bear toggle
+│   ├── css/site-chrome.css    Styles for the new header and footer
+│   ├── css/guide.css          Shared look for the newer content pages (FiComm, Sponsors)
 │   ├── js/theme/theme.js      Applies the saved theme before first paint, mounts the toggle
-│   ├── js/top-bar.js          Shared nav, injected into every page
-│   ├── js/bottom-bar.js       Shared footer
+│   ├── js/main-header.js      New header: Our Team, FiComm, Opportunities
+│   ├── js/main-footer.js      New footer, used with main-header.js
+│   ├── js/top-bar.js          Legacy nav, still on the older pages
+│   ├── js/bottom-bar.js       Legacy footer
 │   ├── js/site/a11y.js        Announces new-tab links (nav-a11y.js does the menus)
 │   └── js/main.js             Dropdowns, mobile nav panel, parallax
 ├── docs/ACCESSIBILITY.md      What the accessibility tests check, and a page checklist
@@ -55,7 +59,9 @@ To edit a page, open the `.html` file, change it, and refresh the browser. That'
 └── .github/                   CI, link checker, preview deploys, templates
 ```
 
-**Shared header and footer.** Every page includes `assets/js/top-bar.js` near the top of `<body>` and `assets/js/bottom-bar.js` at the bottom. To change the nav, edit `top-bar.js` once and every page picks it up.
+**Shared header and footer.** The site is moving to a smaller header with a few real tabs. Pages in the new style (the homepage, Our Team, FiComm, Sponsors, Opportunities) include `assets/js/main-header.js` at the top of `<body>`, `assets/js/main-footer.js` at the bottom, and `assets/css/site-chrome.css`. Older pages still use `assets/js/top-bar.js` and `assets/js/bottom-bar.js`. Either way, edit the script once and every page that uses it picks up the change.
+
+**Guide pages.** `assets/css/guide.css` holds the shared components for content pages in the new style: the hero, buttons, stat strip, section rail, cards, timelines, and expandable sections, all with dark mode built in. Wrap the content in `<div class="gd">` and copy markup from `ficomm.html`, which uses nearly every component. Styles only one page needs go in that page's own file, as `sponsors.css` does.
 
 **What counts as "live".** `scripts/site-pages.mjs` crawls links from `index.html`, the nav, and the footer. Any page it can reach is live: it gets tested, audited, and link-checked. Orphaned pages drop out automatically. Run `node scripts/site-pages.mjs` to see the list.
 

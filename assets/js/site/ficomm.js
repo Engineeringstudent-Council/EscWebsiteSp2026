@@ -97,7 +97,7 @@ export function setupChecker(root = document) {
 
     if (status === 'clear') {
       out.append(
-        el('p', { class: 'fc-result-head' }, `Nothing on the ASUC list matches “${query}”.`),
+        el('p', { class: 'gd-result-head' }, `Nothing on the ASUC list matches “${query}”.`),
         el(
           'p',
           {},
@@ -109,14 +109,14 @@ export function setupChecker(root = document) {
 
     const head =
       status === 'restricted' ? 'ASUC funds can’t pay for this.' : 'Allowed, with a condition.';
-    out.append(el('p', { class: 'fc-result-head' }, head));
-    const list = el('ul', { class: 'fc-result-list' });
+    out.append(el('p', { class: 'gd-result-head' }, head));
+    const list = el('ul', { class: 'gd-result-list' });
     for (const rule of matches) {
       const item = el('li', { 'data-kind': rule.kind });
       const official = rule.official.map((n) => `#${n}`).join(', ');
       item.append(
         el('strong', {}, rule.title),
-        el('span', { class: 'fc-result-ref' }, ` (official list ${official})`),
+        el('span', { class: 'gd-result-ref' }, ` (official list ${official})`),
         el('br'),
         document.createTextNode(rule.fix),
       );

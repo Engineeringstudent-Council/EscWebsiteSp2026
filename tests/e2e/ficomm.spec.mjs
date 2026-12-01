@@ -129,7 +129,7 @@ test.describe('FiComm page', () => {
 
   test('the sign-up button always leads somewhere real', async ({ page }) => {
     await page.goto(PAGE);
-    const href = await page.locator('#fc-signup-link').getAttribute('href');
+    const href = await page.locator('#gd-signup-link').getAttribute('href');
     expect(href).toMatch(/^(https:\/\/|mailto:treasurer@esc\.studentorg\.berkeley\.edu)/);
   });
 });
@@ -140,10 +140,10 @@ test.describe('FiComm page without JavaScript', () => {
   test('still shows every step, rule, and contact', async ({ page }) => {
     await page.goto(PAGE);
     await expect(page.locator('h1')).toContainText('FiComm');
-    await expect(page.locator('.fc-steps > li')).toHaveCount(5);
-    await expect(page.locator('.fc-walk > li')).toHaveCount(6);
+    await expect(page.locator('.gd-steps > li')).toHaveCount(5);
+    await expect(page.locator('.gd-walk > li')).toHaveCount(6);
     await expect(page.locator('#official-rules li[data-rule]')).toHaveCount(14);
-    await expect(page.locator('.fc-contacts > li')).toHaveCount(4);
+    await expect(page.locator('.gd-contacts > li')).toHaveCount(4);
     await expect(page.getByText(ACCOUNT)).toBeVisible();
     // Copy buttons need JavaScript, so they stay hidden instead of doing nothing.
     await expect(page.locator('[data-fc-copy]')).toBeHidden();
