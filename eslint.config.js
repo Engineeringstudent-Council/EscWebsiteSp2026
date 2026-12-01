@@ -15,7 +15,6 @@ export default [
       '!assets/js/site/',
       '!assets/js/site/*.js',
       'assets/js/vendor/**',
-      'TableFilter/**',
       '.claude/**',
       'top-bar.js',
       'old_ESC/**',
