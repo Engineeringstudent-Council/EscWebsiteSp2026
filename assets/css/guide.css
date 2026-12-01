@@ -1516,9 +1516,8 @@ html[data-theme='dark'] .gd-result-list li::before {
     font-size: 0.95em;
   }
 
-  /* The phone title bar is taller than the template's top padding. */
   .gd-hero {
-    padding-top: 1.75em;
+    padding-top: 0;
   }
 
   .gd-stats {
