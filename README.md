@@ -34,9 +34,13 @@ To edit a page, open the `.html` file, change it, and refresh the browser. That'
 ├── assets/
 │   ├── css/main.css           Site-wide styles (HTML5 UP "Landed" base)
 │   ├── css/theme.css          Dark mode and the bear toggle
+│   ├── css/site-chrome.css    Styles for the new header and footer
+│   ├── css/guide.css          Shared look for the newer content pages (Blue & Gold, FiComm, Sponsors)
 │   ├── js/theme/theme.js      Applies the saved theme before first paint, mounts the toggle
-│   ├── js/top-bar.js          Shared nav, injected into every page
-│   ├── js/bottom-bar.js       Shared footer
+│   ├── js/main-header.js      New header: Our Team, Blue & Gold, FiComm, Opportunities
+│   ├── js/main-footer.js      New footer, used with main-header.js
+│   ├── js/top-bar.js          Legacy nav, still on the older pages
+│   ├── js/bottom-bar.js       Legacy footer
 │   ├── js/site/a11y.js        Announces new-tab links (nav-a11y.js does the menus)
 │   └── js/main.js             Dropdowns, mobile nav panel, parallax
 ├── docs/ACCESSIBILITY.md      What the accessibility tests check, and a page checklist
@@ -47,6 +51,7 @@ To edit a page, open the `.html` file, change it, and refresh the browser. That'
 │   ├── site-pages.mjs         Finds every live page by crawling from the nav
 │   ├── build-og.mjs           Link preview cards and <meta> tags (see below)
 │   ├── build-sitemap.mjs      Writes sitemap.xml from the live pages
+│   ├── build-clubs.mjs        Writes the Blue & Gold directory from data/clubs.json
 │   ├── build-dark-logos.mjs   Recolours the navy logos for dark mode
 │   └── check-image-budget.mjs Blocks oversized images in PRs
 ├── tests/
@@ -55,7 +60,11 @@ To edit a page, open the `.html` file, change it, and refresh the browser. That'
 └── .github/                   CI, link checker, preview deploys, templates
 ```
 
-**Shared header and footer.** Every page includes `assets/js/top-bar.js` near the top of `<body>` and `assets/js/bottom-bar.js` at the bottom. To change the nav, edit `top-bar.js` once and every page picks it up.
+**Shared header and footer.** The site is moving to a smaller header with a few real tabs. Pages in the new style (the homepage, Our Team, Blue & Gold, FiComm, Sponsors, Opportunities) include `assets/js/main-header.js` at the top of `<body>`, `assets/js/main-footer.js` at the bottom, and `assets/css/site-chrome.css`. Older pages still use `assets/js/top-bar.js` and `assets/js/bottom-bar.js`. Either way, edit the script once and every page that uses it picks up the change.
+
+**Blue & Gold directory.** The certified clubs on `blueandgold.html` come from `data/clubs.json`. Edit the JSON, run `npm run build:clubs`, and commit both files; see [docs/DATA.md](docs/DATA.md).
+
+**Guide pages.** `assets/css/guide.css` holds the shared components for content pages in the new style: the hero, buttons, stat strip, section rail, cards, timelines, and expandable sections, all with dark mode built in. Wrap the content in `<div class="gd">` and copy markup from `ficomm.html`, which uses nearly every component. Styles only one page needs go in that page's own file, as `sponsors.css` does.
 
 **What counts as "live".** `scripts/site-pages.mjs` crawls links from `index.html`, the nav, and the footer. Any page it can reach is live: it gets tested, audited, and link-checked. Orphaned pages drop out automatically. Run `node scripts/site-pages.mjs` to see the list.
 

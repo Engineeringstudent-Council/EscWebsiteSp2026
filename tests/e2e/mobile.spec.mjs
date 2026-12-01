@@ -3,7 +3,7 @@
 // main.js breaks, phone visitors lose all navigation, so guard it.
 import { test, expect } from './fixtures.mjs';
 
-const PAGES = ['students.html', 'clubs.html', 'faqs.html', 'events.html'];
+const PAGES = ['students.html', 'housing.html', 'faqs.html', 'events.html'];
 
 for (const page of PAGES) {
   test(`${page} has working phone navigation`, async ({ page: tab }) => {
