@@ -557,3 +557,68 @@ html[data-theme='dark'] [style*='box-shadow: 0 0.075em 1em' i] {
   background: var(--theme-surface);
   box-shadow: 0 0 0 1px var(--theme-line) !important;
 }
+
+/* ------------------------------------------------- HEAR tool table */
+
+/* hear.html filters its table with TableFilter (assets/js/vendor/tablefilter).
+   Its stylesheets paint the grid white and grey, some with !important, so
+   dark mode sets TableFilter's own colour variables and overrides the rest. */
+html[data-theme='dark'] {
+  --tf-bg: var(--theme-surface);
+  --tf-row-alt: var(--theme-surface-2);
+  --tf-grid-alt-bg: var(--theme-surface-2);
+  --tf-grid-bg: var(--theme-surface-3);
+  --tf-grid-border: var(--theme-line);
+  --tf-header-bg: var(--theme-surface-3);
+  --tf-border: var(--theme-line);
+  --tf-border-light: var(--theme-line);
+  --tf-cell-border: var(--theme-line);
+  --tf-text: var(--theme-text);
+  --tf-text-secondary: var(--theme-text);
+  --tf-shadow: rgba(0, 0, 0, 0.6);
+}
+
+html[data-theme='dark'] div.grd_Cont,
+html[data-theme='dark'] div.grd_headTblCont,
+html[data-theme='dark'] .fltrow {
+  background-color: var(--theme-surface-3) !important;
+  border-color: var(--theme-line) !important;
+}
+
+html[data-theme='dark'] div.grd_tblCont {
+  background: var(--theme-surface);
+}
+
+html[data-theme='dark'] div.grd_Cont .even {
+  background-color: var(--theme-surface);
+}
+
+html[data-theme='dark'] div.grd_Cont .odd {
+  background-color: var(--theme-surface-2);
+}
+
+html[data-theme='dark'] div.grd_tblCont table th,
+html[data-theme='dark'] div.grd_headTblCont table th,
+html[data-theme='dark'] div.grd_headTblCont table td,
+html[data-theme='dark'] .grd_inf {
+  background: var(--theme-surface-3) !important;
+  color: var(--theme-text) !important;
+  border-color: var(--theme-line) !important;
+}
+
+html[data-theme='dark'] div.grd_Cont td {
+  color: var(--theme-text);
+  border-color: var(--theme-line);
+}
+
+html[data-theme='dark'] .flt,
+html[data-theme='dark'] .flt_s,
+html[data-theme='dark'] .single_flt {
+  background-color: var(--theme-surface);
+  color: var(--theme-text);
+  border-color: var(--theme-line);
+}
+
+html[data-theme='dark'] .flt::placeholder {
+  color: var(--theme-muted);
+}

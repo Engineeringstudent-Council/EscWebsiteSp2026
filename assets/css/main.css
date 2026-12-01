@@ -4257,11 +4257,12 @@ input, select, textarea {
 
 			#banner {
 				box-shadow: 0 0.125em 0.5em 0 rgba(0, 0, 0, 0.25);
-				min-height: calc(100vh - 44px);
+				/* 100px: the phone title bar's height (see #titleBar below). */
+				min-height: calc(100vh - 100px);
 			}
 
 				#banner:before {
-					height: calc(100vh - 44px);
+					height: calc(100vh - 100px);
 				}
 
 				#banner .content {
@@ -4289,7 +4290,9 @@ input, select, textarea {
 				-ms-transition: -ms-transform 0.5s ease;
 				transition: transform 0.5s ease;
 				padding-bottom: 1px;
-				padding-top: 44px !important;
+				/* Clear the fixed title bar, which is 100px tall (the template's was
+				   44px; this used to say 44px and hid the top of every page). */
+				padding-top: 100px !important;
 			}
 
 			#titleBar {
