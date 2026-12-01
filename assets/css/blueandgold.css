@@ -495,6 +495,45 @@ a.bg-club-card .bg-club-site::after {
   font-weight: 750;
 }
 
+/* Marked by clubs.js against today's date. */
+.gd .bg-timeline li.is-past .bg-what,
+.gd .bg-timeline li.is-past .bg-when {
+  color: var(--gd-muted);
+}
+
+.gd .bg-timeline li.is-past::before {
+  background: var(--gd-blue);
+}
+
+.gd .bg-timeline li.is-next::before {
+  border-color: var(--gd-gold);
+  box-shadow: 0 0 0 4px rgba(253, 181, 21, 0.3);
+}
+
+.gd .bg-timeline li.is-next .bg-what {
+  font-weight: 750;
+}
+
+.bg-step-state {
+  display: inline-block;
+  margin-left: 0.4em;
+  padding: 0.05em 0.55em;
+  border-radius: 999px;
+  background: var(--gd-soft-2);
+  color: var(--gd-muted);
+  font-family: var(--gd-mono);
+  font-size: 0.68em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: 0.15em;
+}
+
+.is-next .bg-step-state {
+  background: var(--gd-gold-soft);
+  color: var(--gd-amber);
+}
+
 .gd .bg-apply {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) auto;

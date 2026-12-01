@@ -5,7 +5,7 @@
   "description": "The directory on blueandgold.html. `npm run build:clubs` turns this file into the page's HTML. Array order is display order within each category.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["year", "updated", "source", "categories", "clubs"],
+  "required": ["year", "updated", "source", "cycle", "categories", "clubs"],
   "properties": {
     "$schema": {
       "description": "Optional pointer to this schema so editors like VS Code offer autocomplete, e.g. \"../schemas/clubs.schema.json\".",
@@ -26,6 +26,10 @@
       "type": "string",
       "format": "uri",
       "pattern": "^https://"
+    },
+    "cycle": {
+      "description": "The current certification cycle: the guide, the application, and the timeline shown on the page. Update it each spring when the new application comes out, then run npm run build:clubs.",
+      "$ref": "#/$defs/cycle"
     },
     "categories": {
       "description": "The groups the directory is split into, in display order.",
@@ -113,6 +117,60 @@
           "description": "Extra words the directory search should match, e.g. \"rockets launch aerospace\".",
           "type": "string",
           "maxLength": 160
+        }
+      }
+    },
+    "cycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["year", "guide", "application", "timeline"],
+      "properties": {
+        "year": {
+          "description": "The year being applied for, e.g. \"2027-2028\".",
+          "type": "string",
+          "pattern": "^20\\d{2}-20\\d{2}$"
+        },
+        "guide": {
+          "description": "Link to that year's official certification guide.",
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "application": {
+          "description": "Link to that year's application form.",
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "timeline": {
+          "description": "Steps in date order. Exactly one step has kind \"opens\" and one has kind \"due\".",
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/step"
+          }
+        }
+      }
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["when", "label"],
+      "properties": {
+        "when": {
+          "description": "A day as YYYY-MM-DD, or a month as YYYY-MM when there is no exact day.",
+          "type": "string",
+          "pattern": "^20\\d{2}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\\d|3[01]))?$"
+        },
+        "label": {
+          "description": "What happens, e.g. \"Application due\".",
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "kind": {
+          "description": "Marks the application's opening and due dates, which drive the open, closed, and upcoming status.",
+          "enum": ["opens", "due"]
         }
       }
     }

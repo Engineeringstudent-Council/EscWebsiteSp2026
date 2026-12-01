@@ -5,8 +5,13 @@
 //
 // Filters live in the URL (?q=rockets&category=competition), so a filtered
 // view can be shared, and a link from elsewhere can open one.
+//
+// It also marks the certification timeline against today's date (done, up
+// next) and says whether the application is open, closed, or coming up, so
+// the page stays accurate between the yearly updates of data/clubs.json.
 
 import { setupRail } from './guide.js';
+import { applicationStatus, formatWhen, isPast, todayInBerkeley } from './bg-cycle.js';
 
 /** Lowercase, strip accents and punctuation (matches build-clubs.mjs). */
 export function normalize(text) {
@@ -151,8 +156,65 @@ export function setupDirectory(root = document, win = window) {
   return { state, render };
 }
 
+/** Mark the timeline and the application panel against `today`. */
+export function setupCycle(root = document, today = todayInBerkeley()) {
+  const timeline = root.querySelector('[data-bg-timeline]');
+  const panel = root.querySelector('[data-bg-apply]');
+  if (timeline) {
+    let next = null;
+    for (const step of timeline.querySelectorAll('li[data-when]')) {
+      const past = isPast(step.dataset.when, today);
+      step.classList.toggle('is-past', past);
+      if (!past && !next) next = step;
+      step.querySelector('.bg-step-state')?.remove();
+    }
+    next?.classList.add('is-next');
+    // Badges only while a cycle is under way; once every step is past, the
+    // dimmed steps and the "closed" panel say it without repeating "Done".
+    if (next) {
+      for (const step of timeline.querySelectorAll('li.is-past, li.is-next')) {
+        const state = root.createElement('span');
+        state.className = 'bg-step-state';
+        state.textContent = step.classList.contains('is-past') ? 'Done' : 'Up next';
+        step.querySelector('.bg-what')?.append(' ', state);
+      }
+    }
+  }
+  if (!panel) return null;
+  const { year, opens, due } = panel.dataset;
+  const status = applicationStatus(
+    {
+      timeline: [
+        { when: opens, kind: 'opens' },
+        { when: due, kind: 'due' },
+      ],
+    },
+    today,
+  );
+  const text = panel.querySelector('[data-bg-apply-status]');
+  const apply = panel.querySelector('[data-bg-apply-link]');
+  const guide = panel.querySelector('[data-bg-guide-link]');
+  panel.dataset.status = status;
+  if (status === 'upcoming') {
+    text.textContent = `The ${year} application opens ${formatWhen(opens)} and is due ${formatWhen(due)}. Read the guide now to get ready.`;
+    apply.textContent = `${year} application (opens ${formatWhen(opens)})`;
+  } else if (status === 'open') {
+    text.textContent = `The ${year} application is open now and due ${formatWhen(due)}.`;
+    apply.textContent = `Apply for ${year}`;
+  } else {
+    text.textContent = `The ${year} application closed on ${formatWhen(due)}. The next one opens in the spring, and this page will link it as soon as it does. Until then, the ${year} guide shows what to prepare.`;
+    apply.textContent = `${year} application (closed)`;
+    // Once closed, the guide is the useful next step.
+    apply.classList.remove('gd-btn--primary');
+    guide?.classList.add('gd-btn--primary');
+    if (guide) apply.before(guide);
+  }
+  return status;
+}
+
 export function init(root = document) {
   setupDirectory(root);
+  setupCycle(root);
   setupRail(root);
 }
 

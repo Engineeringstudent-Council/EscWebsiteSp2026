@@ -115,3 +115,62 @@ test('the old clubs.html forwards to the directory', async ({ page }) => {
   await expect(page).toHaveURL(/blueandgold\.html#clubs$/);
   await expect(visibleClubs(page)).toHaveCount(TOTAL);
 });
+
+test.describe('the timeline and application panel follow the date', () => {
+  const apply = (page) => page.locator('[data-bg-apply]');
+  const steps = (page) => page.locator('[data-bg-timeline] li');
+
+  test('after the deadline: closed, past steps done, guide first', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-06-01T19:00:00Z'));
+    await page.goto(PAGE);
+    await expect(apply(page)).toHaveAttribute('data-status', 'closed');
+    await expect(page.locator('[data-bg-apply-status]')).toContainText('closed on May 10, 2026');
+    await expect(page.locator('[data-bg-apply-link]')).toHaveText('2026–27 application (closed)');
+    await expect(page.locator('[data-bg-guide-link]')).toHaveClass(/gd-btn--primary/);
+    await expect(steps(page).nth(1)).toHaveClass(/is-past/);
+    await expect(steps(page).nth(2)).toHaveClass(/is-next/);
+    await expect(steps(page).nth(2).locator('.bg-step-state')).toHaveText('Up next');
+    await expect(steps(page).first().locator('.bg-step-state')).toHaveText('Done');
+  });
+
+  test('while open: says so and leads with the application', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-05-10T23:00:00Z'));
+    await page.goto(PAGE);
+    await expect(apply(page)).toHaveAttribute('data-status', 'open');
+    await expect(page.locator('[data-bg-apply-status]')).toContainText(
+      'open now and due May 10, 2026',
+    );
+    await expect(page.locator('[data-bg-apply-link]')).toHaveText('Apply for 2026–27');
+    await expect(page.locator('[data-bg-apply-link]')).toHaveClass(/gd-btn--primary/);
+    await expect(steps(page).first()).toHaveClass(/is-past/);
+    await expect(steps(page).nth(1)).toHaveClass(/is-next/);
+  });
+
+  test('before it opens: says when', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-03-01T19:00:00Z'));
+    await page.goto(PAGE);
+    await expect(apply(page)).toHaveAttribute('data-status', 'upcoming');
+    await expect(page.locator('[data-bg-apply-link]')).toHaveText(
+      '2026–27 application (opens April 3, 2026)',
+    );
+    await expect(steps(page).first()).toHaveClass(/is-next/);
+    await expect(page.locator('[data-bg-timeline] .is-past')).toHaveCount(0);
+  });
+
+  test('once the whole cycle is over, steps dim without a badge on each', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-11-30T19:00:00Z'));
+    await page.goto(PAGE);
+    await expect(page.locator('[data-bg-timeline] li.is-past')).toHaveCount(6);
+    await expect(page.locator('[data-bg-timeline] .bg-step-state')).toHaveCount(0);
+  });
+
+  test('without JavaScript the panel states the dates plainly', async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto(PAGE);
+    await expect(page.locator('[data-bg-apply-status]')).toContainText(
+      'opens April 3, 2026 and is due May 10, 2026',
+    );
+    await context.close();
+  });
+});

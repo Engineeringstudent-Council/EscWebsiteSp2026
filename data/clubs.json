@@ -3,6 +3,39 @@
   "year": "2026-2027",
   "updated": "2026-11-30",
   "source": "https://engineering.berkeley.edu/students/student-life/teams-and-organizations/",
+  "cycle": {
+    "year": "2026-2027",
+    "guide": "https://docs.google.com/document/d/1ln6o_AvetXfLs_hYpkNG4j80NXmyt6vooTh3qwRmeBo/edit?usp=sharing",
+    "application": "https://forms.gle/qvvGPaYEbFAKekyM8",
+    "timeline": [
+      {
+        "when": "2026-04-03",
+        "label": "Application opens",
+        "kind": "opens"
+      },
+      {
+        "when": "2026-05-10",
+        "label": "Application due",
+        "kind": "due"
+      },
+      {
+        "when": "2026-06-29",
+        "label": "Decisions and funding allocations announced"
+      },
+      {
+        "when": "2026-07",
+        "label": "Table at PREP and T-PREP"
+      },
+      {
+        "when": "2026-08",
+        "label": "Table at Golden Bear Orientation"
+      },
+      {
+        "when": "2026-09",
+        "label": "Blue & Gold orientation meeting"
+      }
+    ]
+  },
   "categories": [
     {
       "id": "academic",
