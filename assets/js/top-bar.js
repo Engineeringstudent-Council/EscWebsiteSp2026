@@ -97,7 +97,6 @@ escInsertHere('\
 		</li>\
 		<li><a href="https://forms.gle/Q2K6TZySHtWS65ex9" target="_blank">Connect</a>\
 			<ul>\
-				<!-- <li><a href="https://forms.gle/7ycA5tAZuPQepzV16" target="_blank">Contact Us</a></li> -->\
 				<li><a href="https://www.facebook.com/ESC.Berkeley/">Facebook</a>\
 						<!-- <ul>\
 							<li><a href="https://www.facebook.com/eweekberkeley/" target="_blank">EWeek Facebook</a></li>\
@@ -106,7 +105,6 @@ escInsertHere('\
 						</ul> -->\
 				</li>\
 				<li><a href="https://www.instagram.com/berkeleyesc/?hl=en" target="_blank">Instagram</a></li>\
-				<li> <!-- <a href="https://berkeley.us19.list-manage.com/subscribe?u=a43b64de9699d450384dc3d04&id=dd45839c09" target="_blank">Sign up for newsletter </a> --> </li>\
 				<li><a href="https://forms.gle/Q2K6TZySHtWS65ex9" target="_blank">Join the team </a></li>\
 			</ul>\
 		</li>\
