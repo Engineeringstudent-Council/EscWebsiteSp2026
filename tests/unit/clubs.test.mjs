@@ -109,20 +109,45 @@ test('text from the data is escaped', () => {
   assert.equal(escapeHtml(`<a href="x">&</a>`), '&lt;a href=&quot;x&quot;&gt;&amp;&lt;/a&gt;');
 });
 
-test('applyToPage keeps indentation and needs both markers', () => {
+test('applyToPage fills every marker, keeps indentation, and needs the markers', () => {
+  const doc = sample();
+  doc.cycle = {
+    year: '2027-2028',
+    guide: 'https://example.edu/guide-2027',
+    application: 'https://example.edu/apply',
+    timeline: [
+      { when: '2027-04-02', label: 'Application opens', kind: 'opens' },
+      { when: '2027-05-09', label: 'Application due', kind: 'due' },
+    ],
+  };
   const html = [
-    '<p><!-- clubs-count:start -->0<!-- clubs-count:end --> clubs</p>',
+    '<p><!-- clubs-count:start -->0<!-- clubs-count:end --> clubs in <!-- clubs-year:start -->x<!-- clubs-year:end --></p>',
+    '<p>Checked <!-- clubs-updated:start -->x<!-- clubs-updated:end -->.</p>',
+    '<a href="https://old.example/guide" data-cycle-guide><!-- cycle-year:start -->x<!-- cycle-year:end --> guide</a>',
     '\t\t<!-- clubs:start -->',
     '\t\t<!-- clubs:end -->',
+    '\t<!-- cycle:start -->',
+    '\t<!-- cycle:end -->',
   ].join('\n');
-  const out = applyToPage(html, sample());
+  const out = applyToPage(html, doc);
   assert.match(out, /<!-- clubs-count:start -->3<!-- clubs-count:end -->/);
+  assert.match(out, /<!-- clubs-year:start -->2026–27<!-- clubs-year:end -->/);
+  assert.match(out, /<!-- clubs-updated:start -->November 30, 2026<!-- clubs-updated:end -->/);
+  assert.match(
+    out,
+    /href="https:\/\/example\.edu\/guide-2027" data-cycle-guide><!-- cycle-year:start -->2027–28<!-- cycle-year:end -->/,
+  );
   assert.match(out, /\n\t\t<section class="bg-cat" id="cat-competition"/);
-  assert.match(out, /\n\t\t<!-- clubs:end -->$/);
-  assert.equal(applyToPage(out, sample()), out, 'running twice changes nothing');
-  assert.throws(() => applyToPage('<p>no markers</p>', sample()), /clubs:start/);
+  assert.match(out, /\n\t<ol class="bg-timeline" data-bg-timeline>/);
+  assert.match(out, /\n\t<!-- cycle:end -->$/);
+  assert.equal(applyToPage(out, doc), out, 'running twice changes nothing');
+  assert.throws(() => applyToPage('<p>no markers</p>', doc), /clubs:start/);
   assert.throws(
-    () => applyToPage('<!-- clubs:start --><!-- clubs:end -->', sample()),
+    () =>
+      applyToPage(
+        '<!-- clubs:start --><!-- clubs:end --><!-- cycle:start --><!-- cycle:end -->',
+        doc,
+      ),
     /clubs-count/,
   );
 });

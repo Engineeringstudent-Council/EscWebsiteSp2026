@@ -68,6 +68,8 @@ The Blue & Gold directory on `blueandgold.html` is built from `data/clubs.json`.
 
 Each year, compare the file with the College of Engineering's [official list](https://engineering.berkeley.edu/students/student-life/teams-and-organizations/), update `year` and `updated`, and rebuild.
 
+The same file holds the certification **`cycle`**: the year being applied for, links to that year's `guide` and `application`, and the `timeline`. Each step has a `when` (`"2027-05-09"`, or `"2027-07"` for a month) and a `label`. Mark the opening and due dates with `"kind": "opens"` and `"kind": "due"`. The page uses them to say, on the visitor's own date, whether the application is coming up, open, or closed, and to mark finished steps, so it stays accurate without a rebuild. Each spring, when the new guide and application come out, replace the cycle and run `npm run build:clubs`. `npm run check:data` warns once the cycle is almost a year old.
+
 | Field      | Required | Example                                      | Notes                                                                         |
 | ---------- | -------- | -------------------------------------------- | ----------------------------------------------------------------------------- |
 | `id`       | yes      | `"cal-seismic"`                              | Unique, lowercase, hyphens only. The page links to it as `#club-cal-seismic`. |
