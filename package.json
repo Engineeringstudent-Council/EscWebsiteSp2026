@@ -29,20 +29,20 @@
     "test:cross-browser": "playwright test --project=firefox --project=webkit --project=mobile-safari --project=iphone-se --project=ipad --project=ipad-mini --project=ipad-landscape"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.0",
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
     "@fontsource/source-sans-3": "5.3.1",
     "@fontsource/source-serif-4": "5.3.1",
     "@guidepup/guidepup": "0.40.0",
     "@guidepup/playwright": "0.21.0",
-    "@lhci/cli": "^0.16.0",
-    "@playwright/test": "^1.65.0",
+    "@lhci/cli": "^0.16.1",
+    "@playwright/test": "^1.65.1",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
     "cheerio": "^1.2.0",
-    "eslint": "^10.14.0",
+    "eslint": "^10.16.0",
     "fuse.js": "^7.5.0",
-    "globals": "^17.14.0",
-    "prettier": "^3.9.10"
+    "globals": "^17.15.0",
+    "prettier": "^3.10.1"
   }
 }
