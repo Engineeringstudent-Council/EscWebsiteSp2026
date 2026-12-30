@@ -6,12 +6,11 @@
 // security advisories. Pages parse exactly as a browser with scripting on
 // would, so <noscript> content stays text rather than becoming markup.
 
-import { parse } from 'parse5';
+import { parse, serializeOuter } from 'parse5';
 import { adapter } from 'parse5-htmlparser2-tree-adapter';
 import { parseDocument } from 'htmlparser2';
 import { selectAll, selectOne } from 'css-select';
 import { removeElement, textContent } from 'domutils';
-import render from 'dom-serializer';
 
 /** Parse a full HTML document into a domhandler tree. */
 export function parseHtml(html) {
@@ -55,4 +54,4 @@ export const childElements = (el, name) =>
 export const remove = (el) => removeElement(el);
 
 /** Outer HTML of a node, for error messages. */
-export const outerHtml = (node) => render(node);
+export const outerHtml = (node) => serializeOuter(node, { treeAdapter: adapter });
