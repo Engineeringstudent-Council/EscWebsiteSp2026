@@ -12,6 +12,13 @@ const SITE = 'https://esc.studentorg.berkeley.edu';
 const xml = readFileSync(join(ROOT, 'opensearch.xml'), 'utf8');
 const doc = parseXml(xml);
 
+/** Text of an element that must appear exactly once. */
+function onlyText(selector) {
+  const found = all(doc, selector);
+  assert.equal(found.length, 1, `expected one ${selector}, found ${found.length}`);
+  return text(found[0]);
+}
+
 function hasXmllint() {
   try {
     execFileSync('xmllint', ['--version'], { stdio: 'ignore' });
@@ -34,12 +41,12 @@ test('opensearch.xml is an OpenSearch 1.1 description with the required fields',
   const roots = all(doc, 'OpenSearchDescription');
   assert.equal(roots.length, 1);
   assert.equal(attr(roots[0], 'xmlns'), 'http://a9.com/-/spec/opensearch/1.1/');
-  const shortName = text(one(doc, 'ShortName'));
+  const shortName = onlyText('ShortName');
   assert.equal(shortName, 'ESC Berkeley');
   assert.ok(shortName.length <= 16, 'ShortName is at most 16 characters');
-  const description = text(one(doc, 'Description'));
+  const description = onlyText('Description');
   assert.ok(description.length > 0 && description.length <= 1024);
-  assert.equal(text(one(doc, 'InputEncoding')), 'UTF-8');
+  assert.equal(onlyText('InputEncoding'), 'UTF-8');
 });
 
 test('the search URL uses the production origin and {searchTerms}', () => {
@@ -55,7 +62,7 @@ test('the search URL uses the production origin and {searchTerms}', () => {
     `${SITE}/opensearch.xml`,
     'self link points at this file',
   );
-  assert.equal(text(one(doc, 'moz\\:SearchForm')), `${SITE}/`);
+  assert.equal(onlyText('moz\\:SearchForm'), `${SITE}/`);
 });
 
 test('every icon points at a file that exists', () => {

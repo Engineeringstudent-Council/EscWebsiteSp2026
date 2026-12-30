@@ -28,6 +28,17 @@ test('matches come back in document order, whichever selector found them', () =>
   assert.equal(text(one(doc, 'h1, h2')), 'first');
 });
 
+test('selectors reach inside <template>, however deep, in document order', () => {
+  const doc = parseHtml(
+    '<i id="a"></i><template><i id="b"></i><template><i id="c"></i></template></template><i id="d"></i>',
+  );
+  assert.deepEqual(
+    all(doc, 'i').map((el) => attr(el, 'id')),
+    ['a', 'b', 'c', 'd'],
+  );
+  assert.equal(attr(one(doc, '#c'), 'id'), 'c');
+});
+
 test('missing elements and attributes read as empty instead of throwing', () => {
   const none = one(parseHtml('<p>hi</p>'), 'h1');
   assert.equal(none, null);

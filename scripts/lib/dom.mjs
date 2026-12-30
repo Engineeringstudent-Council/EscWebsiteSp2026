@@ -9,8 +9,8 @@
 import { parse, serializeOuter } from 'parse5';
 import { adapter } from 'parse5-htmlparser2-tree-adapter';
 import { parseDocument } from 'htmlparser2';
-import { selectAll, selectOne } from 'css-select';
-import { removeElement, textContent } from 'domutils';
+import { selectAll } from 'css-select';
+import { removeElement, textContent, uniqueSort } from 'domutils';
 
 /** Parse a full HTML document into a domhandler tree. */
 export function parseHtml(html) {
@@ -32,11 +32,25 @@ function rootOf(node) {
   return n;
 }
 
-/** Every element under `root` matching `selector`, in document order. */
-export const all = (root, selector) => selectAll(selector, root, options(root));
+/**
+ * Every element under `root` matching `selector`, in document order. That
+ * includes the contents of <template>, which css-select skips on its own:
+ * the parser keeps them in a separate document inside the element.
+ */
+export function all(root, selector) {
+  const scopes = [root];
+  for (const scope of scopes) {
+    for (const template of selectAll('template', scope, options(root))) {
+      const content = template.children[0];
+      if (content?.type === 'root') scopes.push(content);
+    }
+  }
+  const found = scopes.flatMap((scope) => selectAll(selector, scope, options(root)));
+  return scopes.length > 1 ? uniqueSort(found) : found;
+}
 
 /** The first element under `root` matching `selector`, or null. */
-export const one = (root, selector) => selectOne(selector, root, options(root));
+export const one = (root, selector) => all(root, selector)[0] ?? null;
 
 /** Concatenated text of a node and its descendants ('' for null). */
 export const text = (node) => (node ? textContent(node) : '');
