@@ -43,7 +43,6 @@
 		var button = document.createElement('button');
 		button.type = 'button';
 		button.className = 'calendar-event-card';
-		button.setAttribute('aria-label', event.title + ', ' + dateFormatter.format(event.date) + ', ' + event.time);
 
 		var title = document.createElement('strong');
 		title.textContent = event.title;
