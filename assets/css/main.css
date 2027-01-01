@@ -4281,6 +4281,8 @@ input, select, textarea {
 		/* Nav */
 
 			#page-wrapper {
+				/* padding-top clears the fixed title bar, which is 100px tall (the template's was
+				   44px; this used to say 44px and hid the top of every page). */
 				-moz-backface-visibility: hidden;
 				-webkit-backface-visibility: hidden;
 				-ms-backface-visibility: hidden;
@@ -4290,8 +4292,6 @@ input, select, textarea {
 				-ms-transition: -ms-transform 0.5s ease;
 				transition: transform 0.5s ease;
 				padding-bottom: 1px;
-				/* Clear the fixed title bar, which is 100px tall (the template's was
-				   44px; this used to say 44px and hid the top of every page). */
 				padding-top: 100px !important;
 			}
 
