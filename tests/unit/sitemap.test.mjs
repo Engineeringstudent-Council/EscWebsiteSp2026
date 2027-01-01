@@ -45,6 +45,7 @@ test('sitemapPages skips verification files, noindex pages, and orphans', async 
     await mkdir(join(root, 'assets/js'), { recursive: true });
     await writeFile(join(root, 'assets/js/top-bar.js'), 'document.write(\'<a href="a.html">\');');
     await writeFile(join(root, 'assets/js/bottom-bar.js'), '');
+    await writeFile(join(root, 'assets/js/main-footer.js'), '');
     await writeFile(
       join(root, 'index.html'),
       '<a href="a.html"></a><a href="hidden.html"></a><a href="google1234abcd.html"></a>',
@@ -60,7 +61,7 @@ test('sitemapPages skips verification files, noindex pages, and orphans', async 
 });
 
 test('the committed sitemap.xml matches the live pages', async () => {
-  const committed = await readFile(join(ROOT, 'sitemap.xml'), 'utf8');
+  const committed = (await readFile(join(ROOT, 'sitemap.xml'), 'utf8')).replace(/\r\n/g, '\n');
   assert.equal(
     committed,
     renderSitemap(await sitemapPages()),

@@ -34,7 +34,7 @@ jobs:
             --root-dir ${{ github.workspace }}
             --config .github/lychee.toml
             ${{ steps.pages.outputs.files }}
-            assets/js/top-bar.js assets/js/bottom-bar.js
+            assets/js/top-bar.js assets/js/bottom-bar.js assets/js/main-footer.js
           output: lychee-report.md
           fail: false
       - name: Open or update the tracking issue

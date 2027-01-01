@@ -14,6 +14,7 @@ export const SEEDS = [
   'opportunities.html',
   'assets/js/top-bar.js',
   'assets/js/bottom-bar.js',
+  'assets/js/main-footer.js',
 ];
 
 // Quoted or unquoted: browsers follow <a href=ficomm.html> just the same.

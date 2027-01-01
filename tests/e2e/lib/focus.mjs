@@ -43,7 +43,9 @@ export async function walkFocus(page, { max = 120 } = {}) {
     let stop = await page.evaluate(inspect);
     // Tabbing from one embed straight into the next fires no event in the
     // page, so assets/js/site/a11y.js re-checks every 100ms; allow for that.
-    if (stop && !stop.ring && stop.frame) {
+    // Safari can also move focus a few milliseconds before it scrolls the new
+    // stop into view, so look again before calling one covered.
+    if (stop && ((!stop.ring && stop.frame) || stop.covered)) {
       await page.waitForTimeout(250);
       stop = await page.evaluate(inspect);
     }
