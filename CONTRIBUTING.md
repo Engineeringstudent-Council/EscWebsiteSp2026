@@ -45,7 +45,7 @@ npm run format           # auto-fix code style
 
 - **Images:** keep each one under 1 MB (CI enforces this) and under about 2000px on the long edge. [Squoosh](https://squoosh.app) makes this easy.
 - **Execs and opportunities:** these live in `data/*.json`, not in the HTML. See [docs/DATA.md](docs/DATA.md) for how to add an entry and render it on a page.
-- **New pages:** copy an existing page so you get the shared header and footer, then link it from the nav (`assets/js/top-bar.js`) or another page so it counts as live. Then run `npm run build:sitemap` so Google hears about it, and `npm run build:og` to give it a link preview card and tags (CI checks for both). Add its title and breadcrumb to `data/search/pages.json` if the defaults read poorly. Keep these two lines as the first script in `<head>` so dark mode works without a flash (a unit test checks):
+- **New pages:** copy an existing page so you get the shared header and footer. For the new style, copy `sponsors.html` (short) or `ficomm.html` (long, with a section rail); both use `assets/css/guide.css`. Then link the page from the nav (`assets/js/main-header.js`, or `assets/js/top-bar.js` for the older pages) or another page so it counts as live. Then run `npm run build:sitemap` so Google hears about it, and `npm run build:og` to give it a link preview card and tags (CI checks for both). Add its title and breadcrumb to `data/search/pages.json` if the defaults read poorly. Keep these two lines as the first script in `<head>` so dark mode works without a flash (a unit test checks):
   ```html
   <link rel="stylesheet" href="assets/css/theme.css" />
   <script src="assets/js/theme/theme.js"></script>

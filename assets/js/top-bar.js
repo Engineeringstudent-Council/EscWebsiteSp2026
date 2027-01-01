@@ -78,6 +78,7 @@ escInsertHere('\
 				<li><a href="clubs.html">List of Certified Organizations</a></li>\
 				<li><a href="howtoguide.html">Start an Organization</a></li>\
 				<li><a href="escaffiliation.html">Affiliation Process</a></li>\
+				<li><a href="ficomm.html">FiComm &amp; Club Funding</a></li>\
 				<li><a href="fin-decisions.html">Finances</a></li>\
 				<li><a href="relevantfinance.html">Finance Documents</a></li>\
 				<li><a href="policies.html">Policies and Guidelines</a></li>\
