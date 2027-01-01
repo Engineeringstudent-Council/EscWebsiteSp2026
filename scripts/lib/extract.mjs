@@ -5,7 +5,7 @@
 // search can drop you at "Housing › Emergency Housing" rather than just the
 // top of the page.
 
-import * as cheerio from 'cheerio';
+import { all, attr, childElements, one, parseHtml, remove, text } from './dom.mjs';
 import { clean } from './text.mjs';
 
 // Chrome that repeats on every page (or isn't content at all).
@@ -38,8 +38,7 @@ const MAX_HEADING = 100;
 /** FAQ pages use <button class="accordion">Question</button> as headings. */
 function isHeading(el) {
   return (
-    HEADING.has(el.tagName) ||
-    (el.tagName === 'button' && /\baccordion\b/.test(el.attribs?.class ?? ''))
+    HEADING.has(el.name) || (el.name === 'button' && /\baccordion\b/.test(attr(el, 'class') ?? ''))
   );
 }
 
@@ -75,31 +74,28 @@ const BLOCK = new Set([
  * }}
  */
 export function extractPage(html) {
-  const $ = cheerio.load(html);
+  const doc = parseHtml(html);
+  const meta = (name) => attr(one(doc, `meta[name="${name}"]`), 'content');
 
-  const htmlTitle = clean($('head > title').first().text());
-  const metaDescription = clean($('meta[name="description"]').attr('content'));
-  const metaKeywords = clean($('meta[name="keywords"]').attr('content'));
-  const robotsNoindex = /noindex/i.test($('meta[name="robots"]').attr('content') ?? '');
+  const htmlTitle = clean(text(one(doc, 'head > title')));
+  const metaDescription = clean(meta('description'));
+  const metaKeywords = clean(meta('keywords'));
+  const robotsNoindex = /noindex/i.test(meta('robots') ?? '');
 
   // Links are collected before stripping so the crawler can follow them.
-  const links = $('body a[href]')
-    .map((_, a) => ({ href: ($(a).attr('href') ?? '').trim(), label: clean($(a).text()) }))
-    .get()
+  const links = all(doc, 'body a[href]')
+    .map((a) => ({ href: (attr(a, 'href') ?? '').trim(), label: clean(text(a)) }))
     .filter((link) => link.href);
 
-  $(STRIP).remove();
-  $('[style]').each((_, el) => {
-    if (/display\s*:\s*none/i.test($(el).attr('style'))) $(el).remove();
-  });
+  all(doc, STRIP).forEach(remove);
+  for (const el of all(doc, '[style]')) {
+    if (/display\s*:\s*none/i.test(attr(el, 'style'))) remove(el);
+  }
 
-  const main = $('#main').length
-    ? $('#main')
-    : $('#page-wrapper').length
-      ? $('#page-wrapper')
-      : $('body');
-  const preferred = main.find('header.major h1, header.major h2').first();
-  const firstHeading = clean((preferred.length ? preferred : main.find('h1, h2').first()).text());
+  const main = one(doc, '#main') ?? one(doc, '#page-wrapper') ?? one(doc, 'body');
+  const firstHeading = clean(
+    text(one(main, 'header.major h1, header.major h2') ?? one(main, 'h1, h2')),
+  );
 
   const sections = [];
   let intro = '';
@@ -115,28 +111,28 @@ export function extractPage(html) {
         append(child.data);
       } else if (child.type === 'tag') {
         // Some pages style whole paragraphs as <h3>; those are content, not headings.
-        const heading = isHeading(child) ? clean($(child).text()) : '';
+        const heading = isHeading(child) ? clean(text(child)) : '';
         if (heading && heading.length <= MAX_HEADING) {
-          const onlyLink =
-            $(child).children('a').length === 1 && clean($(child).children('a').text()) === heading;
+          const anchors = childElements(child, 'a');
+          const onlyLink = anchors.length === 1 && clean(text(anchors[0])) === heading;
           current = {
             heading,
-            id: $(child).attr('id') ?? null,
+            id: attr(child, 'id') ?? null,
             text: '',
-            href: onlyLink ? ($(child).children('a').attr('href') ?? '').trim() || null : null,
+            href: onlyLink ? (attr(anchors[0], 'href') ?? '').trim() || null : null,
           };
           sections.push(current);
           continue;
         }
-        const block = BLOCK.has(child.tagName);
+        const block = BLOCK.has(child.name);
         if (block) append(' ');
-        if (child.tagName === 'img') append(' ');
+        if (child.name === 'img') append(' ');
         walk(child);
         if (block) append(' ');
       }
     }
   };
-  walk(main.get(0));
+  walk(main);
 
   return {
     htmlTitle,

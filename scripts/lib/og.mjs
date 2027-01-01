@@ -5,7 +5,7 @@
 // goes into each page's <head>, and where that block is inserted.
 
 import { createHash } from 'node:crypto';
-import * as cheerio from 'cheerio';
+import { all, attr, one, parseHtml, text } from './dom.mjs';
 import { clean } from './text.mjs';
 
 export const SITE = 'https://esc.studentorg.berkeley.edu';
@@ -60,10 +60,10 @@ export const imageUrl = (slug) => `${SITE}/${imagePath(slug)}`;
 
 /** The page's own <title> and meta description, used when the index has no record. */
 export function readHead(html) {
-  const $ = cheerio.load(html);
+  const doc = parseHtml(html);
   return {
-    title: clean($('head > title').first().text()),
-    description: clean($('meta[name="description"]').first().attr('content')),
+    title: clean(text(one(doc, 'head > title'))),
+    description: clean(attr(one(doc, 'meta[name="description"]'), 'content')),
   };
 }
 
@@ -201,12 +201,10 @@ export function injectBlock(html, card) {
 export function readBlock(html) {
   const found = findBlock(html);
   if (!found) return null;
-  const $ = cheerio.load(html.slice(found.start, found.end));
   const tags = {};
-  $('meta').each((_, el) => {
-    const key = $(el).attr('property') || $(el).attr('name');
-    tags[key] = $(el).attr('content');
-  });
+  for (const el of all(parseHtml(html.slice(found.start, found.end)), 'meta')) {
+    tags[attr(el, 'property') || attr(el, 'name')] = attr(el, 'content');
+  }
   return tags;
 }
 
