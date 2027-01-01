@@ -6,7 +6,7 @@
 // above a link become that page's breadcrumb trail ("Students › Life Resources").
 
 import vm from 'node:vm';
-import * as cheerio from 'cheerio';
+import { all, attr, childElements, parseHtml, text } from './dom.mjs';
 import { clean } from './text.mjs';
 
 /**
@@ -56,29 +56,24 @@ export function toPagePath(href) {
  * @returns {{href: string, label: string, trail: string[]}[]} in document order.
  */
 export function parseMenu(html, rootSelector = '#nav > ul') {
-  const $ = cheerio.load(html);
   const entries = [];
-  const walk = (ul, trail) => {
-    $(ul)
-      .children('li')
-      .each((_, li) => {
-        const anchor = $(li).children('a').first();
-        const label = clean(anchor.text());
-        const href = (anchor.attr('href') ?? '').trim();
-        if (label && href && href !== '#') entries.push({ href, label, trail });
-        const sub = $(li).children('ul');
-        if (sub.length) walk(sub, label ? [...trail, label] : trail);
-      });
+  const walk = (lists, trail) => {
+    for (const li of lists.flatMap((ul) => childElements(ul, 'li'))) {
+      const anchor = childElements(li, 'a')[0];
+      const label = clean(text(anchor));
+      const href = (attr(anchor, 'href') ?? '').trim();
+      if (label && href && href !== '#') entries.push({ href, label, trail });
+      const sub = childElements(li, 'ul');
+      if (sub.length) walk(sub, label ? [...trail, label] : trail);
+    }
   };
-  $(rootSelector).each((_, ul) => walk(ul, []));
+  for (const ul of all(parseHtml(html), rootSelector)) walk([ul], []);
   return entries;
 }
 
 /** Every <a href> in a chunk of markup, with its visible label. */
 export function parseLinks(html) {
-  const $ = cheerio.load(html);
-  return $('a[href]')
-    .map((_, a) => ({ href: ($(a).attr('href') ?? '').trim(), label: clean($(a).text()) }))
-    .get()
+  return all(parseHtml(html), 'a[href]')
+    .map((a) => ({ href: (attr(a, 'href') ?? '').trim(), label: clean(text(a)) }))
     .filter((link) => link.href && link.href !== '#');
 }

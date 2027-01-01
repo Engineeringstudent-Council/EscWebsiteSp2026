@@ -77,11 +77,36 @@ jobs:
           fi
       - run: npm run test:stress
 
+  playwright-version:
+    name: Playwright image version
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.lock.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: package-lock.json
+          sparse-checkout-cone-mode: false
+      # The browser jobs run inside Microsoft's Playwright image, whose
+      # browsers must match the installed playwright-core exactly. Reading the
+      # version from the lockfile keeps the two in step on every Dependabot bump.
+      - id: lock
+        run: |
+          version=$(jq -r '.packages["node_modules/playwright-core"].version // empty' package-lock.json)
+          if [ -z "$version" ]; then
+            echo "::error file=package-lock.json::playwright-core is missing from the lockfile"
+            exit 1
+          fi
+          echo "Playwright $version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
   e2e:
     name: Pages, accessibility & mobile (Playwright)
+    needs: playwright-version
     runs-on: ubuntu-latest
     container:
-      image: mcr.microsoft.com/playwright:v1.65.0-noble
+      image: mcr.microsoft.com/playwright:v${{ needs.playwright-version.outputs.version }}-noble
       options: --user 1001
     timeout-minutes: 20
     steps:
@@ -101,9 +126,10 @@ jobs:
 
   cross-browser:
     name: Firefox & Safari (WebKit)
+    needs: playwright-version
     runs-on: ubuntu-latest
     container:
-      image: mcr.microsoft.com/playwright:v1.65.0-noble
+      image: mcr.microsoft.com/playwright:v${{ needs.playwright-version.outputs.version }}-noble
       options: --user 1001
     timeout-minutes: 20
     steps:
