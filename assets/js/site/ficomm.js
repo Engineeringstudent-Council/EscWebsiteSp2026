@@ -4,9 +4,10 @@
 //   - "Ready to present?" checklist that remembers ticks on this device
 //   - "Can we buy this?" box backed by ./ficomm-rules.js
 //   - Copy buttons for the Callink account name and email addresses
-//   - Section rail that highlights where you are on the page
+//   - Section rail that highlights where you are on the page (guide.js)
 
 import { checkPurchase } from './ficomm-rules.js';
+import { setupRail } from './guide.js';
 
 const STORAGE_KEY = 'esc-ficomm-prep';
 
@@ -185,40 +186,6 @@ export function setupCopyButtons(root = document) {
       }, 1800);
     });
   }
-}
-
-export function setupRail(root = document) {
-  const links = [...root.querySelectorAll('[data-fc-rail] a[href^="#"]')];
-  if (!links.length) return;
-  const pairs = links
-    .map((link) => [document.getElementById(link.getAttribute('href').slice(1)), link])
-    .filter(([section]) => section);
-  let current = null;
-  let queued = false;
-
-  // The current section is the last one whose top has passed a reading line
-  // 30% down the viewport. Cheap enough to run once per frame on scroll.
-  const update = () => {
-    queued = false;
-    const line = window.innerHeight * 0.3;
-    let active = null;
-    for (const [section, link] of pairs) {
-      if (section.getBoundingClientRect().top <= line) active = link;
-      else break;
-    }
-    if (active === current) return;
-    current?.removeAttribute('aria-current');
-    active?.setAttribute('aria-current', 'location');
-    current = active;
-  };
-  const queue = () => {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(update);
-  };
-  window.addEventListener('scroll', queue, { passive: true });
-  window.addEventListener('resize', queue, { passive: true });
-  update();
 }
 
 export function init(root = document) {

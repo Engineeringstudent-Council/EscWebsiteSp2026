@@ -75,7 +75,7 @@ escInsertHere('\
 \
 				<li><a href="blueandgold.html">Blue and Gold Certification Info</a></li>\
 				<li><a href="https://sites.google.com/berkeley.edu/blue-and-gold-portal/home">Blue and Gold Portal</a></li>\
-				<li><a href="clubs.html">List of Certified Organizations</a></li>\
+				<li><a href="blueandgold.html#clubs">List of Certified Organizations</a></li>\
 				<li><a href="howtoguide.html">Start an Organization</a></li>\
 				<li><a href="escaffiliation.html">Affiliation Process</a></li>\
 				<li><a href="ficomm.html">FiComm &amp; Club Funding</a></li>\

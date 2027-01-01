@@ -18,7 +18,7 @@ test.describe('FiComm page', () => {
     await page.goto(PAGE);
     await expect(page.locator('h1')).toHaveCount(1);
     const targets = await page
-      .locator('[data-fc-rail] a')
+      .locator('[data-gd-rail] a')
       .evaluateAll((links) => links.map((a) => a.getAttribute('href')));
     expect(targets.length).toBeGreaterThanOrEqual(8);
     for (const href of targets) await expect(page.locator(href)).toHaveCount(1);
@@ -120,11 +120,11 @@ test.describe('FiComm page', () => {
       const top = document.getElementById('rules').getBoundingClientRect().top;
       window.scrollBy(0, top - window.innerHeight * 0.25);
     });
-    await expect(page.locator('[data-fc-rail] a[href="#rules"]')).toHaveAttribute(
+    await expect(page.locator('[data-gd-rail] a[href="#rules"]')).toHaveAttribute(
       'aria-current',
       'location',
     );
-    await expect(page.locator('[data-fc-rail] a[aria-current]')).toHaveCount(1);
+    await expect(page.locator('[data-gd-rail] a[aria-current]')).toHaveCount(1);
   });
 
   test('the sign-up button always leads somewhere real', async ({ page }) => {

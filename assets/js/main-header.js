@@ -1,5 +1,5 @@
-// Shared header for the current pages (index.html, execs.html, ficomm.html,
-// sponsors.html, opportunities.html) -- not the
+// Shared header for the current pages (index.html, execs.html, blueandgold.html,
+// ficomm.html, sponsors.html, opportunities.html) -- not the
 // legacy mega-menu top-bar.js still serves everywhere else. Reuses the same
 // pieces every other page's nav runs on (jQuery + dropotron for the hover
 // menu, main.js for the phone title bar/off-canvas panel, nav-a11y.js for
@@ -28,6 +28,12 @@ escInsertHere('\
 			<a href="execs.html">Our Team</a>\
 			<ul>\
 				<li><a href="https://docs.google.com/forms/d/e/1FAIpQLSekmRMjn2weQUrBLl4xukqHT9f-0daD28Pufqyeu30jSc1oHA/viewform?usp=sharing&ouid=108883144436249446366" target="_blank">Join Us</a></li>\
+			</ul>\
+		</li>\
+		<li>\
+			<a href="blueandgold.html">Blue &amp; Gold</a>\
+			<ul>\
+				<li><a href="blueandgold.html#clubs">Certified Clubs</a></li>\
 			</ul>\
 		</li>\
 		<li>\

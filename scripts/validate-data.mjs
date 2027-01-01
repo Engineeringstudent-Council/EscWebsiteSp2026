@@ -339,8 +339,150 @@ export function checkOpportunities(data, { today = todayInBerkeley(), isExample 
   return issues;
 }
 
+/** Days from a YYYY-MM-DD date to another. */
+function daysBetween(from, to) {
+  return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86400000);
+}
+
+/** Checks for the Blue & Gold cycle in data/clubs.json. */
+export function checkCycle(cycle, today) {
+  const issues = [];
+  if (!cycle) return issues;
+  const steps = cycle.timeline ?? [];
+  steps.forEach((step, i) => {
+    if (step.when.length === 10 && !isRealDate(step.when)) {
+      issues.push({
+        level: 'error',
+        path: `cycle.timeline[${i}].when`,
+        message: `"${step.when}" is not a real date`,
+        hint: 'Use YYYY-MM-DD for a day, or YYYY-MM for a month.',
+      });
+    }
+    const prev = steps[i - 1];
+    if (prev && step.when.slice(0, prev.when.length) < prev.when.slice(0, step.when.length)) {
+      issues.push({
+        level: 'error',
+        path: `cycle.timeline[${i}]`,
+        message: `"${step.label}" (${step.when}) comes before "${prev.label}" (${prev.when})`,
+        hint: 'List the steps in date order.',
+      });
+    }
+  });
+  for (const kind of ['opens', 'due']) {
+    const count = steps.filter((s) => s.kind === kind).length;
+    if (count !== 1) {
+      issues.push({
+        level: 'error',
+        path: 'cycle.timeline',
+        message: `${count} steps have kind "${kind}"`,
+        hint: `Mark exactly one step with "kind": "${kind}" (the application's ${kind === 'opens' ? 'opening' : 'due'} date).`,
+      });
+    }
+  }
+  const opens = steps.find((s) => s.kind === 'opens')?.when;
+  const due = steps.find((s) => s.kind === 'due')?.when;
+  for (const [kind, when] of [
+    ['opens', opens],
+    ['due', due],
+  ]) {
+    if (when && when.length !== 10) {
+      issues.push({
+        level: 'error',
+        path: 'cycle.timeline',
+        message: `the "${kind}" step needs a full date, not "${when}"`,
+        hint: 'The page uses it to say whether the application is open, so give the exact day.',
+      });
+    }
+  }
+  if (opens?.length === 10 && due?.length === 10 && due < opens) {
+    issues.push({
+      level: 'error',
+      path: 'cycle.timeline',
+      message: `the application is due (${due}) before it opens (${opens})`,
+      hint: 'Check the two dates.',
+    });
+  }
+  if (due?.length === 10 && daysBetween(due, today) > 330) {
+    issues.push({
+      level: 'warning',
+      path: 'cycle',
+      message: `the ${cycle.year} application closed ${due}, almost a year ago`,
+      hint: "The next application is probably out. Add next year's guide, application, and timeline, then run npm run build:clubs.",
+    });
+  }
+  return issues;
+}
+
+/** Cross-field checks for data/clubs*.json. Assumes the schema already passed. */
+export function checkClubs(data, { today = todayInBerkeley() } = {}) {
+  const issues = [];
+  issues.push(...checkCycle(data.cycle, today));
+  const categories = data.categories ?? [];
+  const clubs = data.clubs ?? [];
+  const [start, end] = data.year.split('-').map(Number);
+  if (end !== start + 1) {
+    issues.push({
+      level: 'error',
+      path: 'year',
+      message: `"${data.year}" is not two consecutive years`,
+      hint: `Use something like "${start}-${start + 1}".`,
+    });
+  }
+  for (const d of duplicates(categories, 'id', 'categories')) {
+    issues.push({
+      level: 'error',
+      path: d.path,
+      message: `duplicate category id "${d.value}" (also used by categories[${d.first}])`,
+      hint: 'Every category needs a unique id.',
+    });
+  }
+  for (const d of duplicates(clubs, 'id', 'clubs')) {
+    issues.push({
+      level: 'error',
+      path: d.path,
+      message: `duplicate id "${d.value}" (also used by clubs[${d.first}])`,
+      hint: 'Every club needs a unique id. Add the abbreviation, e.g. "asce-sustainable-solutions".',
+    });
+  }
+  for (const d of duplicates(clubs, 'url', 'clubs')) {
+    issues.push({
+      level: 'error',
+      path: d.path,
+      message: `"${d.value}" is already the website of ${clubs[d.first].name}`,
+      hint: 'Two clubs rarely share a site. If this club has no site of its own, leave out "url".',
+    });
+  }
+  const known = new Set(categories.map((c) => c.id));
+  clubs.forEach((club, i) => {
+    if (!known.has(club.category)) {
+      issues.push({
+        level: 'error',
+        path: `clubs[${i}].category`,
+        message: `"${club.category}" is not one of the categories (${[...known].join(', ')})`,
+        hint: 'Use the id of a category listed under "categories", or add the category there.',
+      });
+    }
+  });
+  const used = new Set(clubs.map((c) => c.category));
+  categories.forEach((category, i) => {
+    if (!used.has(category.id)) {
+      issues.push({
+        level: 'warning',
+        path: `categories[${i}]`,
+        message: `no club is in "${category.name}"`,
+        hint: 'Remove the empty category, or it shows as an empty heading.',
+      });
+    }
+  });
+  return issues;
+}
+
 /** Semantic checks per dataset name. Add a function here for new datasets. */
-export const SEMANTIC_CHECKS = { execs: checkExecs, opportunities: checkOpportunities };
+export const SEMANTIC_CHECKS = {
+  execs: checkExecs,
+  opportunities: checkOpportunities,
+  clubs: checkClubs,
+};
 
 /**
  * Validate parsed data against a compiled schema validator, then run the
