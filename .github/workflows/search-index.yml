@@ -11,6 +11,7 @@ on:
       - '**.html'
       - 'assets/js/top-bar.js'
       - 'assets/js/bottom-bar.js'
+      - 'assets/js/main-footer.js'
       - 'data/search/**'
       - 'images/main_nobckgnd.png'
       - 'scripts/build-search-index.mjs'

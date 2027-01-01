@@ -5,7 +5,7 @@ Welcome to the Tech Committee! Here's how to go from zero to your first merged c
 ## One-time setup
 
 1. Make sure you've been added to the GitHub org. If not, DM the tech lead.
-2. Install [Node.js 22](https://nodejs.org/) (`nvm use` picks the version from `.nvmrc`).
+2. Install [Node.js 24](https://nodejs.org/) (`nvm use` picks the version from `.nvmrc`).
 3. Clone the repo and install the dev tools:
    ```bash
    git clone https://github.com/Engineeringstudent-Council/EscWebsiteSp2026.git

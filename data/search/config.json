@@ -1,9 +1,10 @@
 {
   "site": "https://esc.studentorg.berkeley.edu",
-  "seeds": ["index.html"],
+  "seeds": ["index.html", "opportunities.html"],
   "menus": [
     { "script": "assets/js/top-bar.js", "selector": "#nav > ul" },
-    { "script": "assets/js/bottom-bar.js" }
+    { "script": "assets/js/bottom-bar.js" },
+    { "script": "assets/js/main-footer.js" }
   ],
   "exclude": [
     "old-home.html",
