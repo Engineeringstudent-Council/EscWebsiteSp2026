@@ -15,7 +15,6 @@ assets/js/*
 assets/css/*
 !assets/css/search.css
 !assets/css/theme.css
-TableFilter/
 old_ESC/
 exec2022/
 exec2023/
