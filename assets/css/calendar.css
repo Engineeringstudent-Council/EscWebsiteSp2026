@@ -416,7 +416,7 @@ html[data-theme='dark'] .calendar-event-category {
 }
 
 html[data-theme='dark'] .calendar-day.is-outside {
-	color: #64708c;
+	color: #8c99b8;
 }
 
 @media screen and (max-width: 980px) {
